@@ -27,6 +27,10 @@ abstract contract DropTestBase is DropFixture {
 
     function setUp() public virtual {
         drop = new TimeLockMerkleDropH14();
+        // No organizer leaf of the fixed root is available here, so these suites use the owner's
+        // OpenRecords statement. LeafBinding.t.sol covers the closed default and the bound schemes.
+        vm.prank(OWNER);
+        drop.setLeafScheme(TimeLockMerkleDropH14.LeafScheme.OpenRecords, 0, address(0), new bytes32[](0));
     }
 
     function checkRecord(uint256 index, address who, bytes32 hash, uint64 when) internal view {

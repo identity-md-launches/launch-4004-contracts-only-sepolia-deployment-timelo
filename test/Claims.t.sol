@@ -96,8 +96,10 @@ contract ClaimsTest is DropTestBase {
         claimAndCheck(0, ALICE, START + 1);
     }
 
-    // The given raw-leaf API accepts a zero-sibling path and does not bind the caller or index.
-    function testRootWithEmptyProofCanBeReusedByDifferentCallers() public {
+    // Only after the owner's OpenRecords statement: a zero-sibling path is accepted and neither
+    // the caller nor the index is bound. A fresh deployment rejects this (LeafBinding.t.sol).
+    function testOpenRecordsModeDoesNotBindCallerOrIndex() public {
+        assert(drop.leafScheme() == TimeLockMerkleDropH14.LeafScheme.OpenRecords);
         claimAndCheck(0, ALICE, START);
         claimAndCheck(type(uint256).max, BOB, START + 1);
         checkRecord(0, ALICE, ROOT, START);
